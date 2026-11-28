@@ -1,0 +1,13 @@
+{
+  "name": "fmv-business-cards",
+  "private": true,
+  "description": "First Million Views business card designs: print files + preview page",
+  "scripts": { "build": "node build.js" },
+  "dependencies": {
+    "@fontsource/anton": "^5.0.0",
+    "@fontsource/archivo": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0",
+    "opentype.js": "1.3.4",
+    "qrcode-generator": "1.4.4"
+  }
+}

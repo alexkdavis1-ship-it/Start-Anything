@@ -1,0 +1,707 @@
+<title>First Million Views Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a lookbook. Each design is a material "table" (the card, interactive) beside a spec sheet; the buying decision sits up top. */
+:root{
+  --bg:#F3EFE6; --surface:#FBF9F4; --stage:#E6E0D3; --ink:#161514; --mute:#5D5850; --line:#D5CDBE;
+  --red:#E2401F; --red-text:#B02D0E; --yel:#F5D348; --hl:rgba(245,211,72,.6);
+  --display:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141312; --surface:#1C1A18; --stage:#25221F; --ink:#F3EFE6; --mute:#ABA496; --line:#36322E;
+    --red:#E8502B; --red-text:#FF7A57; --yel:#F5D348; --hl:rgba(245,211,72,.28); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141312; --surface:#1C1A18; --stage:#25221F; --ink:#F3EFE6; --mute:#ABA496; --line:#36322E;
+  --red:#E8502B; --red-text:#FF7A57; --yel:#F5D348; --hl:rgba(245,211,72,.28); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px, 9vw, 112px)}
+h2{font-size:clamp(34px, 5vw, 56px)}
+h3{font-size:clamp(30px, 4vw, 44px)}
+h4{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 6px;color:var(--mute)}
+p{margin:0}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--red-text)}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.eyebrow,.kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red-text)}
+.hl{background:linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,7vw,84px) clamp(28px,5vw,56px)}
+.hero-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.42;max-width:34ch;font-weight:500}
+.tally{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;padding:14px 0 0;margin:6px 0 0;border-top:2px solid var(--ink)}
+.tally li{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tally b{font-family:var(--display);font-weight:400;font-size:30px;color:var(--ink);letter-spacing:0;margin-right:6px;vertical-align:-3px}
+.hero-card{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.hero-card .flip{width:min(100%,520px);transform:rotate(-4deg)}
+.hero-card .flip.is-back{transform:rotate(-4deg) rotateY(180deg)}
+.hint{font-size:13px;color:var(--mute)}
+
+/* sections */
+.section{padding-block:clamp(36px,6vw,64px)}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.section-head p{color:var(--mute);max-width:46ch}
+
+/* order table */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+th{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid var(--ink);white-space:nowrap}
+.order{min-width:760px}
+.order td{font-size:15px}
+.order td:first-child{font-weight:700;width:22%}
+.order .card-name{font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1;display:block;margin-bottom:4px}
+.order .money{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.order tr.opt td{color:var(--mute)}
+.order tr.opt .card-name,.order tr.opt .money{color:var(--ink)}
+.order tfoot td{border-bottom:0;font-weight:800;padding-top:16px}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.pill.go{color:var(--red-text)}
+.after{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin-top:26px}
+.after p{font-size:15px;line-height:1.5}
+.after b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+
+/* details form */
+.details{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:20px 40px;align-items:start;background:var(--surface);border:2px solid var(--ink);padding:22px clamp(16px,3vw,28px)}
+.details h2{font-size:30px}
+.details p{color:var(--mute);font-size:14px;margin-top:8px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 14px;margin:0}
+.fields label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);min-width:0}
+.fields input{font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-width:0}
+.fields input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--hl)}
+.btn{font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:99px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.97)}
+.btn.small{padding:6px 12px;font-size:11px}
+.form-actions{display:flex;align-items:end}
+
+/* designs */
+.design{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(32px,5vw,56px);border-top:2px solid var(--ink)}
+.design:first-of-type{border-top:0;padding-top:8px}
+.stage{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 16px);align-self:start;background:var(--stage);border-radius:6px;padding:clamp(22px,4vw,44px) clamp(16px,3vw,36px) 18px;display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0;overflow:hidden}
+.stage-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;width:100%}
+.mat{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mute);text-align:center}
+.spec{min-width:0}
+.spec h3{margin:6px 0 12px}
+.idea{font-size:19px;line-height:1.4;font-weight:600;max-width:40ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:0;margin:20px 0 4px;border-top:2px solid var(--ink)}
+.facts div{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.spec p,.spec li{font-size:15.5px;line-height:1.5}
+.spec ol,.spec ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.spec ul li::marker{color:var(--red)}
+.files{margin-top:16px;font-size:14px;color:var(--mute)}
+
+/* card objects */
+.flip{position:relative;width:min(100%,460px);aspect-ratio:var(--ar);transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.2,1);cursor:pointer;max-width:100%}
+.solo{position:relative;width:min(100%,460px);aspect-ratio:var(--ar);max-width:100%}
+.solo.portrait{width:min(62%,250px)}
+.flip.is-back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face svg,.lf svg{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(20,16,10,.28)) drop-shadow(0 2px 3px rgba(20,16,10,.2))}
+.tilt{width:min(100%,460px);perspective:1100px;max-width:100%}
+.tilt .flip{width:100%;transform:rotateY(var(--rot,0deg))}
+.tilt .flip.is-back{transform:rotateY(calc(180deg + var(--rot,0deg)))}
+.lf{position:absolute;inset:0}
+.lf.f1{opacity:calc(1 - var(--f2,0) * .9)}
+.lf.f2{opacity:var(--f2,0)}
+.lens{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),linear-gradient(105deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);background-size:auto,220% 100%;background-position:0 0,calc(var(--f2,0) * 100%) 0}
+.scene{background:radial-gradient(circle at 26% 30%, #F5D348 0 15%, transparent 15.5%),radial-gradient(circle at 76% 70%, #E2401F 0 20%, transparent 20.5%),radial-gradient(circle at 70% 18%, #F3EFE6 0 7%, transparent 7.5%),linear-gradient(140deg,#2E2B28,#5A524A)}
+.scene .mat{color:#E8E2D6}
+.scene .btn{color:#F3EFE6;border-color:#F3EFE6}
+.frost{border-radius:3%/1.7%;-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
+.book{position:relative;width:min(100%,460px);aspect-ratio:88.9/50.8;max-width:100%}
+.book::after{content:"";position:absolute;inset:0;transform:translate(5px,5px);background:#E9E3D6;border-radius:2px;z-index:-1;box-shadow:3px 3px 0 #DCD4C4,6px 6px 0 #CFC6B4,0 14px 20px rgba(20,16,10,.25)}
+.book .pg{position:absolute;inset:0}
+.book .pg svg{display:block;width:100%;height:100%}
+.book::before{content:"";position:absolute;left:0;top:-3px;bottom:-3px;width:5%;background:#161514;border-radius:2px;z-index:2}
+.scrub{display:flex;align-items:center;gap:10px;font:600 12px var(--mono);color:var(--mute)}
+input[type=range]{accent-color:var(--red);width:150px;max-width:40vw}
+
+/* matrix */
+.matrix{min-width:900px}
+.matrix td{font-size:14.5px}
+.matrix td:nth-child(2){font-family:var(--mono);font-size:13.5px;font-weight:700}
+.matrix .grp td{background:var(--surface);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:8px 10px}
+.matrix td:last-child{font-weight:600}
+.verdict-pick{color:var(--red-text)}
+
+/* checklist + sources */
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;list-style:none;margin:0;padding:0;counter-reset:c}
+.check li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px}
+.check li::before{content:"";position:absolute;left:2px;top:17px;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px}
+.check b{font-weight:800}
+.sources{columns:2 320px;column-gap:40px;font-size:13.5px;color:var(--mute);padding-left:18px;margin:0}
+.sources li{break-inside:avoid;margin-bottom:6px}
+footer{padding-block:28px 48px;color:var(--mute);font-size:13px}
+
+@media (max-width: 860px){
+  .hero,.design,.details{grid-template-columns:minmax(0,1fr)}
+  .stage{position:relative;top:auto}
+  .hero-card{order:-1}
+  .hero-card .flip{width:min(90%,520px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .flip,.tilt .flip{transition:none}
+}
+</style>
+
+<header class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">First Million Views · Business cards</p>
+    <h1>Cards that prove the&nbsp;offer.</h1>
+    <p class="lede">Your offer is <span class="hl">a million views in 90 days, or the money back.</span> Each design here puts that number in someone's hand, from a 9&#8209;cent paper receipt to a card with its own video screen.</p>
+    <ul class="tally">
+      <li><b>7</b>designs</li>
+      <li><b>20</b>options compared</li>
+      <li><b>10</b>print-ready files</li>
+    </ul>
+  </div>
+  <div class="hero-card">
+    <div class="flip" id="hero-flip" style="--ar:85.6/54">
+      <div class="face front" data-face="playthrough-front"></div>
+      <div class="face back" data-face="playthrough-back"></div>
+    </div>
+    <p class="hint">Tap the card to flip it. The play button is cut all the way through the steel.</p>
+  </div>
+</header>
+
+<section class="wrap section" id="order" aria-labelledby="order-h">
+  <div class="section-head">
+    <h2 id="order-h">What I'd order</h2>
+    <p>Three cards for three jobs. Order the first two now. Add the third only for your shortlist of dream clients.</p>
+  </div>
+  <div class="scroll">
+    <table class="order">
+      <thead><tr><th>Job</th><th>Card</th><th>Qty</th><th>Where</th><th>Cost</th><th>Lead time</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Hand to everyone you meet</td>
+          <td><span class="card-name">Day 1 → Day 90</span>Lenticular flip. Tilt it and 0 views becomes 1,000,000.</td>
+          <td>500</td>
+          <td><a href="https://www.4over4.com/product/3d-lenticular-business-cards" target="_blank" rel="noopener">4over4</a></td>
+          <td><span class="money">$690.88</span><br>$1.38 a card</td>
+          <td>22 business days<br>(15 with +30% rush)</td>
+        </tr>
+        <tr>
+          <td>Sales meetings and qualified leads</td>
+          <td><span class="card-name">Play Through</span>Black steel, engraved number, cut-through play button.</td>
+          <td>100</td>
+          <td><a href="https://mymetalbusinesscard.com/product/executive-pack" target="_blank" rel="noopener">My Metal Business Card</a>, Executive Pack</td>
+          <td><span class="money">$399.00</span><br>$3.99 a card, design + shipping included</td>
+          <td>2 to 3 weeks after proof</td>
+        </tr>
+        <tr class="opt">
+          <td>Optional: your top 30 prospects, by mail</td>
+          <td><span class="card-name">The Screen</span>3" video card that plays your results reel when opened.</td>
+          <td>30</td>
+          <td><a href="https://printavizion.com/wp-content/uploads/2024/09/PrintAVizion-Success-Guide-2024.pdf" target="_blank" rel="noopener">PrintAVizion</a></td>
+          <td><span class="money">$990.00</span><br>$33 each ($22 at 100)</td>
+          <td>Ask on quote</td>
+        </tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">First two cards, before tax</td><td><span class="money">$1,089.88</span></td><td></td></tr></tfoot>
+    </table>
+  </div>
+  <div class="after">
+    <p><b>Order the lenticular first</b>It has the longest production time. Ordered this week, expect it in about five weeks, so plan for early January rather than December.</p>
+    <p><b>When the video card pays off</b>If one new client is worth more than $990 to you, one signed deal from the 30 mailers covers the whole batch. If a client is worth less than that, skip it.</p>
+    <p><b>Tight budget</b>Print The Receipt on thick uncoated stock (about $22 for 250 at Staples) and 50 metal cards from <a href="https://silkcards.com/print/Metal-Business-Cards" target="_blank" rel="noopener">Silk</a> ($166, $3.32 each). Total under $200.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="details-h">
+  <div class="details">
+    <div>
+      <h2 id="details-h">Your details</h2>
+      <p>Every design on this page updates as you type. The phone, email and website below are samples. Send me the real ones and I'll rebuild the print files with them.</p>
+    </div>
+    <form class="fields" id="details-form" autocomplete="off">
+      <label for="d-name">Name<input id="d-name" name="name" type="text"></label>
+      <label for="d-title">Title<input id="d-title" name="title" type="text"></label>
+      <label for="d-phone">Phone<input id="d-phone" name="phone" type="text" inputmode="tel"></label>
+      <label for="d-email">Email<input id="d-email" name="email" type="text" inputmode="email"></label>
+      <label for="d-web">Website (the QR codes point here)<input id="d-web" name="web" type="text" inputmode="url"></label>
+      <div class="form-actions"><button class="btn small" type="button" id="d-reset">Reset to samples</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="wrap section" id="designs" aria-labelledby="designs-h">
+  <div class="section-head">
+    <h2 id="designs-h">The seven designs</h2>
+    <p>Each one uses the same idea: show the result instead of describing it. Flip, tilt and play them below.</p>
+  </div>
+
+  <article class="design" id="play-through">
+    <div class="stage">
+      <div class="flip" id="c-pt" style="--ar:85.6/54">
+        <div class="face front" data-face="playthrough-front"></div>
+        <div class="face back" data-face="playthrough-back"></div>
+      </div>
+      <div class="stage-ctl"><button class="btn small" type="button" data-flip="c-pt" aria-pressed="false">Show back</button><span class="mat">Matte black stainless, 0.5 mm, 85.6 × 54 mm</span></div>
+    </div>
+    <div class="spec">
+      <p class="kicker">Metal · my pick for meetings</p>
+      <h3>Play Through</h3>
+      <p class="idea">A play button you can see through, and the number engraved in steel.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>$3.99 a card</dd></div>
+        <div><dt>Minimum</dt><dd>100</dd></div>
+        <div><dt>Lead time</dt><dd>2–3 weeks</dd></div>
+        <div><dt>Vendor</dt><dd>My Metal Business Card</dd></div>
+      </dl>
+      <h4>Why it works</h4>
+      <p>People keep metal cards and show them to other people. The first thing anyone does with this one is hold it up and look through the play button. The front states the whole offer in one number and five words.</p>
+      <h4>How to order</h4>
+      <ol>
+        <li>Buy the <a href="https://mymetalbusinesscard.com/product/executive-pack" target="_blank" rel="noopener">Executive Pack</a> ($399 for 100 matte black, with design, 4 colors, etching and cut-throughs included).</li>
+        <li>Upload both PDFs. Tell them: black in the file = laser etch (shows silver), red = color fill #E2401F, magenta hairline = cut through, cyan = card edge.</li>
+        <li>Approve the digital proof. They don't produce until you do.</li>
+      </ol>
+      <h4>Watch out</h4>
+      <ul>
+        <li>Metal blocks NFC. For tap-to-share you need a card built as NFC metal (V1CE, Blinq). A chip stuck on the back won't read reliably.</li>
+        <li>The QR is etched as a silver square with black modules, so it scans like a normal QR. Test the proof with two phones anyway.</li>
+      </ul>
+      <p class="files">Files: <code>print/playthrough-front.pdf</code> <code>print/playthrough-back.pdf</code></p>
+    </div>
+  </article>
+
+  <article class="design" id="day1-day90">
+    <div class="stage">
+      <div class="tilt" id="lenti">
+        <div class="flip" id="c-lt" style="--ar:88.9/50.8">
+          <div class="face front"><div class="lf f1" data-face="lenticular-frame1-day1"></div><div class="lf f2" data-face="lenticular-frame2-day90"></div><div class="lens"></div></div>
+          <div class="face back" data-face="lenticular-back"></div>
+        </div>
+      </div>
+      <div class="stage-ctl">
+        <label class="scrub" for="tilt">Tilt <input id="tilt" type="range" min="0" max="100" value="0"></label>
+        <button class="btn small" type="button" data-flip="c-lt" aria-pressed="false">Show back</button>
+      </div>
+      <span class="mat">31 pt lenticular lens, 2-frame flip, 3.5 × 2 in</span>
+    </div>
+    <div class="spec">
+      <p class="kicker">Lenticular · my pick for everyday</p>
+      <h3>Day 1 → Day 90</h3>
+      <p class="idea">Tilt it and the card goes from 0 views on day 1 to 1,000,000 on day 90.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>$1.38 a card</dd></div>
+        <div><dt>Minimum</dt><dd>500 ($690.88)</dd></div>
+        <div><dt>Lead time</dt><dd>22 business days</dd></div>
+        <div><dt>Vendor</dt><dd>4over4</dd></div>
+      </dl>
+      <h4>Why it works</h4>
+      <p>It demonstrates the result in your prospect's hand. Motion is your entire business, and this is the only printed card that moves. At $1.38 you can give it to everyone, which you can't do with metal.</p>
+      <h4>How to order</h4>
+      <ol>
+        <li>On <a href="https://www.4over4.com/product/3d-lenticular-business-cards" target="_blank" rel="noopener">4over4</a>, choose 3D Lenticular Business Cards, flip effect, 2 frames, left to right.</li>
+        <li>Upload frame 1 and frame 2 as separate files. They require separate frames, not one flat image.</li>
+        <li>If back printing is offered, upload the back. If not, the name and website strip already sits on both frames.</li>
+      </ol>
+      <h4>Watch out</h4>
+      <ul>
+        <li>Lenticular cards show a faint ghost of the other frame. The wordmark, divider, name and website are identical in both frames so only the number, the day and the chart change.</li>
+        <li>Larger runs get much cheaper: 1,000 cost $800.72 ($0.80 each).</li>
+      </ul>
+      <p class="files">Files: <code>print/lenticular-frame1-day1.pdf</code> <code>print/lenticular-frame2-day90.pdf</code> <code>print/lenticular-back.pdf</code></p>
+    </div>
+  </article>
+
+  <article class="design" id="plaque">
+    <div class="stage">
+      <div class="flip" id="c-pl" style="--ar:85.6/54">
+        <div class="face front" data-face="plaque-front"></div>
+        <div class="face back" data-face="plaque-back"></div>
+      </div>
+      <div class="stage-ctl"><button class="btn small" type="button" data-flip="c-pl" aria-pressed="false">Show back</button><span class="mat">Gold stainless, etched with black fill, 85.6 × 54 mm</span></div>
+    </div>
+    <div class="spec">
+      <p class="kicker">Metal · for closing</p>
+      <h3>The Plaque</h3>
+      <p class="idea">It looks like the award a creator gets at a million views. You write the prospect's name on the blank line in front of them.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>$3.50 a card</dd></div>
+        <div><dt>Minimum</dt><dd>50 ($262.52)</dd></div>
+        <div><dt>Lead time</dt><dd>15 business days</dd></div>
+        <div><dt>Vendor</dt><dd>4over4</dd></div>
+      </dl>
+      <h4>Why it works</h4>
+      <p>Writing their name on it turns your card into their object. It also reframes the guarantee: you are handing them the result before they've paid. Use it at the end of a sales call, not at a networking event.</p>
+      <h4>How to order</h4>
+      <ol>
+        <li>On <a href="https://www.4over4.com/product/metal-business-cards" target="_blank" rel="noopener">4over4 metal cards</a>, pick gold, 0.5 mm. Gold costs the same as stainless ($350.39 for 100).</li>
+        <li>Upload both PDFs and ask for etching with black color fill on the <code>ETCH_BLACK_FILL</code> layer.</li>
+        <li>Buy an oil-based fine-tip paint marker. Normal pens smear on metal.</li>
+      </ol>
+      <h4>Watch out</h4>
+      <ul>
+        <li>Confirm the vendor can fill etched areas with black. Without the fill the etch is tone-on-tone, the text gets faint and the QR may not scan.</li>
+        <li>Keep it generic. Don't add YouTube's logo or its rounded-rectangle play button; this design uses a plain triangle on purpose.</li>
+      </ul>
+      <p class="files">Files: <code>print/plaque-front.pdf</code> <code>print/plaque-back.pdf</code></p>
+    </div>
+  </article>
+
+  <article class="design" id="reel">
+    <div class="stage scene">
+      <div class="solo portrait" style="--ar:50.8/88.9">
+        <div class="face front frost" data-face="reel-front"></div>
+      </div>
+      <span class="mat">Frosted 20 pt rigid vinyl, 2 × 3.5 in vertical, 1-sided</span>
+    </div>
+    <div class="spec">
+      <p class="kicker">Plastic · cheapest surprise</p>
+      <h3>The Reel</h3>
+      <p class="idea">A vertical video frame they can hold up to anything. Whatever is behind it becomes the video.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>$0.50 a card</dd></div>
+        <div><dt>Minimum</dt><dd>250 ($125.22)</dd></div>
+        <div><dt>At 1,000</dt><dd>$0.16 a card</dd></div>
+        <div><dt>Vendor</dt><dd>4over4</dd></div>
+      </dl>
+      <h4>Why it works</h4>
+      <p>Your prospects look at vertical video all day, and this is that frame in their hand. In a meeting, hold it over their product and say "this, with a million views."</p>
+      <h4>How to order</h4>
+      <ol>
+        <li>On <a href="https://www.4over4.com/product/clear-business-cards" target="_blank" rel="noopener">4over4 clear cards</a>, choose Frosted, 2 × 3.5 in, vertical, front only.</li>
+        <li>Upload <code>reel-front.pdf</code>.</li>
+      </ol>
+      <h4>Watch out</h4>
+      <ul>
+        <li>Ink on clear and frosted plastic isn't fully opaque. Small text reads better on frosted than on fully clear, so the file is set up for frosted.</li>
+        <li>The icons are generic (heart, comment, share). No platform logos.</li>
+      </ul>
+      <p class="files">File: <code>print/reel-front.pdf</code></p>
+    </div>
+  </article>
+
+  <article class="design" id="receipt">
+    <div class="stage">
+      <div class="solo portrait" style="--ar:50.8/88.9">
+        <div class="face front" data-face="receipt-front"></div>
+      </div>
+      <span class="mat">Uncoated white, 16 pt or thicker, 2 × 3.5 in vertical</span>
+    </div>
+    <div class="spec">
+      <p class="kicker">Paper · budget pick</p>
+      <h3>The Receipt</h3>
+      <p class="idea">An itemized receipt: 1,000,000 organic views, 90 days, your risk $0.00.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>From $0.09 a card</dd></div>
+        <div><dt>Minimum</dt><dd>250 ($21.99)</dd></div>
+        <div><dt>Lead time</dt><dd>Days</dd></div>
+        <div><dt>Vendor</dt><dd>Any printer</dd></div>
+      </dl>
+      <h4>Why it works</h4>
+      <p>People read receipts line by line, so this gets read top to bottom. Listing the refund as a line item makes the guarantee feel like a transaction, which is more believable than a slogan.</p>
+      <h4>How to order</h4>
+      <ol>
+        <li>Any printer: <a href="https://www.staples.com/Custom-Business-Cards/product_335405" target="_blank" rel="noopener">Staples</a> (from $21.99 for 250), <a href="https://smartpress.com/offering/custom-business-card-printing" target="_blank" rel="noopener">Smartpress</a> (from $28.73 for 50) or <a href="https://www.jukeboxprint.com/business-cards/uncoated" target="_blank" rel="noopener">Jukebox</a> for thicker uncoated stock.</li>
+        <li>Choose vertical, 1-sided, uncoated white. Upload <code>receipt-front.pdf</code>.</li>
+        <li>Optional upgrade: ask for a custom zig-zag die-cut on the top and bottom edges.</li>
+      </ol>
+      <h4>Watch out</h4>
+      <ul>
+        <li>The receipt text is 6 pt to fit the format. Order the smallest run first and check it in your hand. If it's too small, I'll cut two lines and enlarge the rest.</li>
+      </ul>
+      <p class="files">File: <code>print/receipt-front.pdf</code></p>
+    </div>
+  </article>
+
+  <article class="design" id="flipbook">
+    <div class="stage">
+      <div class="book" id="book" role="img" aria-label="Flipbook preview: the view counter climbs from 0 to 1,000,000"><div class="pages" id="pages"></div></div>
+      <div class="stage-ctl">
+        <button class="btn small" type="button" id="book-play" aria-pressed="true">Pause</button>
+        <label class="scrub" for="book-scrub"><input id="book-scrub" type="range" min="1" max="24" value="1"><span id="book-no">1 / 24</span></label>
+      </div>
+      <span class="mat">24 pages, 3.5 × 2 in, bound on the left edge</span>
+    </div>
+    <div class="spec">
+      <p class="kicker">Paper · leave-behind</p>
+      <h3>The Flipbook</h3>
+      <p class="idea">Thumb through it and the counter climbs from 0 to 1,000,000 while the curve goes vertical. The last page is your contact.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>Quote only</dd></div>
+        <div><dt>Minimum</dt><dd>500 (Flippies)</dd></div>
+        <div><dt>Pages</dt><dd>24, one-sided</dd></div>
+        <div><dt>Vendor</dt><dd>Flippies</dd></div>
+      </dl>
+      <h4>Why it works</h4>
+      <p>It's a short video made of paper. Use it as a mailer or as the thing you leave on the table after a pitch, not as your everyday card.</p>
+      <h4>How to order</h4>
+      <ol>
+        <li>Request a quote from <a href="https://www.flippies.com/create-a-custom-flip-book/" target="_blank" rel="noopener">Flippies</a>: 24 pages, 3.5 × 2 in, one-sided, bound on the left, heavy cover stock.</li>
+        <li>Send <code>flipbook-24-pages.pdf</code>. Pages are in order, and the left 12 mm is kept clear for binding.</li>
+      </ol>
+      <h4>Watch out</h4>
+      <ul>
+        <li>No published price, and a 500 minimum. Get the quote before you commit; ask for a sample to check how it flips.</li>
+      </ul>
+      <p class="files">Files: <code>print/flipbook-24-pages.pdf</code> plus one SVG per page</p>
+    </div>
+  </article>
+
+  <article class="design" id="screen">
+    <div class="stage">
+      <div class="solo" style="--ar:88.9/50.8">
+        <div class="face front" data-face="screen-cover"></div>
+      </div>
+      <span class="mat">Printed cover with a built-in 2.4 to 3 in screen, speaker and battery</span>
+    </div>
+    <div class="spec">
+      <p class="kicker">Electronics · for whales</p>
+      <h3>The Screen</h3>
+      <p class="idea">A card with its own screen that plays your client-results reel the moment it's opened.</p>
+      <dl class="facts">
+        <div><dt>Price</dt><dd>$22–$33 a card</dd></div>
+        <div><dt>Minimum</dt><dd>30</dd></div>
+        <div><dt>NFC add-on</dt><dd>+$2 a card</dd></div>
+        <div><dt>Vendor</dt><dd>PrintAVizion</dd></div>
+      </dl>
+      <h4>Why it works</h4>
+      <p>You sell video results, and this shows a minute of them with nothing to click. Mail it to the 20 to 30 brands you most want, with a handwritten note.</p>
+      <h4>How to order</h4>
+      <ol>
+        <li>Ask <a href="https://printavizion.com/wp-content/uploads/2025/04/PrintAVizion-Price-Guide-2025.pdf" target="_blank" rel="noopener">PrintAVizion</a> for a quote on 30 units with a 3 in screen. Alternative: <a href="https://www.canterberrygifts.com/2-4-lcd-screen-video-business-card/" target="_blank" rel="noopener">Canterberry's 2.4 in card</a>, $29.83 each at 100.</li>
+        <li>They send the cover template with the screen position. This layout drops into it; I'll fit it once you have their template.</li>
+        <li>Send a 60 to 90 second landscape MP4 of your best results.</li>
+      </ol>
+      <h4>Watch out</h4>
+      <ul>
+        <li>These screens are landscape and often low resolution (one 5 in model is 480 × 272). Cut a landscape version of your reel with big captions; vertical clips will be letterboxed.</li>
+        <li>Setup, video loading and shipping aren't in the listed unit prices. Get them in writing on the quote.</li>
+      </ul>
+      <p class="files">No print file yet: the vendor's template comes first.</p>
+    </div>
+  </article>
+</section>
+
+<section class="wrap section" id="matrix" aria-labelledby="matrix-h">
+  <div class="section-head">
+    <h2 id="matrix-h">Every option, side by side</h2>
+    <p>Prices are what each vendor listed when I checked. Confirm in the configurator before paying.</p>
+  </div>
+  <div class="scroll">
+    <table class="matrix">
+      <thead><tr><th>Option</th><th>Price per card</th><th>Minimum</th><th>Lead time</th><th>Vendor</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="6">Metal</td></tr>
+        <tr><td>Black stainless, design included</td><td>$3.99 at 100</td><td>100</td><td>2–3 weeks</td><td><a href="https://mymetalbusinesscard.com/product/executive-pack" target="_blank" rel="noopener">My Metal Business Card</a></td><td class="verdict-pick">Best metal value at 100</td></tr>
+        <tr><td>Stainless, gold, rose gold, bronze</td><td>$5.25 at 50, $3.50 at 100, $2.83 at 1,000</td><td>50</td><td>15 business days</td><td><a href="https://www.4over4.com/product/metal-business-cards" target="_blank" rel="noopener">4over4</a></td><td>Best at 1,000. Black or white +25%, 0.8 mm +35%</td></tr>
+        <tr><td>Metal, small run</td><td>$3.32 at 50</td><td>50</td><td>Not listed</td><td><a href="https://silkcards.com/print/Metal-Business-Cards" target="_blank" rel="noopener">Silk</a></td><td>Cheapest small run found; 1 laser cut + engraving included</td></tr>
+        <tr><td>Factory direct</td><td>$0.30–$2.50</td><td>100; logo often 500–1,000</td><td>Weeks + freight</td><td><a href="https://www.accio.com/biz-cheap/cheap-metal-kards" target="_blank" rel="noopener">Alibaba suppliers</a></td><td>Only at 500+, and only after a paid sample</td></tr>
+        <tr class="grp"><td colspan="6">NFC tap cards (one card for you)</td></tr>
+        <tr><td>Metal NFC, no subscription</td><td>$148 once</td><td>1</td><td>Not listed</td><td><a href="https://v1ce.co/product/v1ce-metal-cards" target="_blank" rel="noopener">V1CE</a></td><td>Good if you want one tap card for yourself</td></tr>
+        <tr><td>Metal NFC, free profile</td><td>$80 once</td><td>1</td><td>Not listed</td><td><a href="https://shop.blinq.me/products/blinq-custom-metal" target="_blank" rel="noopener">Blinq</a></td><td>Cheapest metal NFC found</td></tr>
+        <tr><td>Metal NFC + subscription</td><td>$139 + plan</td><td>1</td><td>Not listed</td><td><a href="https://hackceleration.com/labs/feature/nfc-business-cards" target="_blank" rel="noopener">OVOU</a></td><td>Skip: the card stops working if you cancel</td></tr>
+        <tr><td>Metal NFC + subscription</td><td>$59.99 + $29/mo or $249/yr</td><td>1</td><td>Not listed</td><td><a href="https://v1ce.co/compare/linq-vs-v1ce-digital-business-card" target="_blank" rel="noopener">Linq</a></td><td>Skip for the same reason</td></tr>
+        <tr class="grp"><td colspan="6">Cards that move or surprise</td></tr>
+        <tr><td>Lenticular flip (2–4 frames)</td><td>$1.38 at 500, $0.80 at 1,000</td><td>500</td><td>22 business days</td><td><a href="https://www.4over4.com/product/3d-lenticular-business-cards" target="_blank" rel="noopener">4over4</a></td><td class="verdict-pick">Best everyday card for this offer</td></tr>
+        <tr><td>Lenticular, small sets</td><td>£1.20–£4.80</td><td>Sets of 20</td><td>Not listed</td><td><a href="https://www.printerstudio.co.uk/personalised/custom-lenticular-business-cards.html" target="_blank" rel="noopener">PrinterStudio UK</a></td><td>Use to test the effect before ordering 500</td></tr>
+        <tr><td>Clear or frosted plastic</td><td>$0.50 at 250, $0.16 at 1,000</td><td>250</td><td>Not listed</td><td><a href="https://www.4over4.com/product/clear-business-cards" target="_blank" rel="noopener">4over4</a></td><td>Best cheap card that still surprises</td></tr>
+        <tr><td>Video screen card, 3 in</td><td>$33 at 30, $22 at 100</td><td>30</td><td>Ask</td><td><a href="https://printavizion.com/wp-content/uploads/2025/04/PrintAVizion-Price-Guide-2025.pdf" target="_blank" rel="noopener">PrintAVizion</a></td><td>Top prospects only</td></tr>
+        <tr><td>Video screen card, 2.4 in / 4 in</td><td>$29.83 / $38.81 at 100</td><td>100</td><td>Ask</td><td><a href="https://www.canterberrygifts.com/2-4-lcd-screen-video-business-card/" target="_blank" rel="noopener">Canterberry Gifts</a></td><td>Alternative supplier</td></tr>
+        <tr><td>Flipbook</td><td>Quote</td><td>500</td><td>Ask</td><td><a href="https://www.flippies.com/create-a-custom-flip-book/" target="_blank" rel="noopener">Flippies</a></td><td>A mailer, not a card</td></tr>
+        <tr class="grp"><td colspan="6">Premium materials</td></tr>
+        <tr><td>Real carbon fiber</td><td>About $10.80 at 25</td><td>25</td><td>Not listed</td><td><a href="https://designsnprint.com/printings/7970-carbon-fiber-bottle-opener-business-cards.html" target="_blank" rel="noopener">Designs N Print</a></td><td>Three times the price of metal for less effect</td></tr>
+        <tr><td>Laser-cut wood</td><td>About $0.95 at 100</td><td>50–250</td><td>Not listed</td><td><a href="https://reach.dog/shop/nanogram/products/100-laser-cut-wood-business-cards" target="_blank" rel="noopener">Nanogram</a></td><td>Reads as craft studio, not growth agency</td></tr>
+        <tr><td>Letterpress, 48 pt</td><td>About $1.01 at 250</td><td>250</td><td>Not listed</td><td><a href="https://www.4over4.com/product/letterpress-business-cards" target="_blank" rel="noopener">4over4</a></td><td>Feels premium, says nothing about views</td></tr>
+        <tr><td>Edge-painted, 32 pt</td><td>About $0.57 at 250</td><td>250</td><td>Not listed</td><td><a href="https://mapp-live.4over4.com/alternative-to/moo-luxe-business-cards-alternative" target="_blank" rel="noopener">4over4</a></td><td>Cheap upgrade: red edges on The Receipt</td></tr>
+        <tr><td>MOO Luxe</td><td>$0.78–$0.86 at 50</td><td>50</td><td>Not listed</td><td><a href="https://www.moo.com/us/business-cards/luxe" target="_blank" rel="noopener">MOO</a></td><td>Solid fallback, not unique</td></tr>
+        <tr><td>Challenge coin, 1.5 in</td><td>About $3.39–$5.12 at 100</td><td>50–100</td><td>Not listed</td><td><a href="https://allaboutchallengecoins.com/pricing" target="_blank" rel="noopener">Coin makers</a></td><td>A gift for signed clients, not a card</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section" id="checklist" aria-labelledby="check-h">
+  <div class="section-head">
+    <h2 id="check-h">Before you hit order</h2>
+    <p>Six checks that prevent the expensive mistakes.</p>
+  </div>
+  <ul class="check">
+    <li><b>Put a link you own on every card.</b> Use your own domain, for example yourdomain.com/card, and redirect it. You can change where it goes later and count scans. A vendor's profile link dies if you stop paying them.</li>
+    <li><b>Scan every QR on the proof</b> with one iPhone and one Android before you approve.</li>
+    <li><b>Replace the sample details.</b> The phone, email and website here are placeholders. Send me yours and I'll rebuild the files.</li>
+    <li><b>Keep the fonts as they are.</b> All text in the files is already converted to outlines, so nothing will be substituted.</li>
+    <li><b>Read the metal layer colors to the vendor:</b> black = etch, red = color fill #E2401F, magenta hairline = cut through, cyan hairline = card edge.</li>
+    <li><b>Test before big runs.</b> For lenticular, order a small PrinterStudio set or ask 4over4 for a sample before 500 cards.</li>
+  </ul>
+</section>
+
+<section class="wrap section" aria-labelledby="src-h">
+  <div class="section-head"><h2 id="src-h" style="font-size:28px">Sources</h2></div>
+  <ol class="sources">
+    <li><a href="https://www.4over4.com/product/metal-business-cards" target="_blank" rel="noopener">4over4 metal business cards</a></li>
+    <li><a href="https://mymetalbusinesscard.com/product/executive-pack" target="_blank" rel="noopener">My Metal Business Card, Executive Pack</a></li>
+    <li><a href="https://mymetalbusinesscard.com/product/black-metal-cards" target="_blank" rel="noopener">My Metal Business Card, black metal cards</a></li>
+    <li><a href="https://silkcards.com/print/Metal-Business-Cards" target="_blank" rel="noopener">Silk metal business cards</a></li>
+    <li><a href="https://www.accio.com/biz-cheap/cheap-metal-kards" target="_blank" rel="noopener">Accio wholesale metal card pricing</a></li>
+    <li><a href="https://www.alibaba.com/product-introduction/NFC-Metal-Business-Card-Blank-Custom_1601005963987.html" target="_blank" rel="noopener">Alibaba NFC metal card listing</a></li>
+    <li><a href="https://v1ce.co/product/v1ce-metal-cards" target="_blank" rel="noopener">V1CE metal cards</a></li>
+    <li><a href="https://shop.blinq.me/products/blinq-custom-metal" target="_blank" rel="noopener">Blinq custom metal</a></li>
+    <li><a href="https://hackceleration.com/labs/feature/nfc-business-cards" target="_blank" rel="noopener">Hackceleration NFC card comparison (OVOU pricing)</a></li>
+    <li><a href="https://v1ce.co/compare/linq-vs-v1ce-digital-business-card" target="_blank" rel="noopener">Linq vs V1CE (published by V1CE, not neutral)</a></li>
+    <li><a href="https://www.4over4.com/product/3d-lenticular-business-cards" target="_blank" rel="noopener">4over4 3D lenticular business cards</a></li>
+    <li><a href="https://www.printerstudio.co.uk/personalised/custom-lenticular-business-cards.html" target="_blank" rel="noopener">PrinterStudio UK lenticular cards</a></li>
+    <li><a href="https://www.4over4.com/product/clear-business-cards" target="_blank" rel="noopener">4over4 clear business cards</a></li>
+    <li><a href="https://printavizion.com/wp-content/uploads/2025/04/PrintAVizion-Price-Guide-2025.pdf" target="_blank" rel="noopener">PrintAVizion price guide 2025</a> and <a href="https://printavizion.com/wp-content/uploads/2024/09/PrintAVizion-Success-Guide-2024.pdf" target="_blank" rel="noopener">2024 guide</a></li>
+    <li><a href="https://www.canterberrygifts.com/2-4-lcd-screen-video-business-card/" target="_blank" rel="noopener">Canterberry 2.4 in video card</a> and <a href="https://www.canterberrygifts.com/4-0-inch-wide-view-hd-screen-video-card/" target="_blank" rel="noopener">4 in card</a></li>
+    <li><a href="https://www.flippies.com/create-a-custom-flip-book/" target="_blank" rel="noopener">Flippies custom flip books</a></li>
+    <li><a href="https://designsnprint.com/printings/7970-carbon-fiber-bottle-opener-business-cards.html" target="_blank" rel="noopener">Designs N Print carbon fiber cards</a></li>
+    <li><a href="https://reach.dog/shop/nanogram/products/100-laser-cut-wood-business-cards" target="_blank" rel="noopener">Nanogram laser-cut wood cards</a></li>
+    <li><a href="https://www.4over4.com/product/letterpress-business-cards" target="_blank" rel="noopener">4over4 letterpress cards</a></li>
+    <li><a href="https://mapp-live.4over4.com/alternative-to/moo-luxe-business-cards-alternative" target="_blank" rel="noopener">4over4 edge-painted cards</a></li>
+    <li><a href="https://www.moo.com/us/business-cards/luxe" target="_blank" rel="noopener">MOO Luxe</a></li>
+    <li><a href="https://allaboutchallengecoins.com/pricing" target="_blank" rel="noopener">All About Challenge Coins pricing</a> and <a href="https://lapelpinsplus.com/challenge-coin-pricing" target="_blank" rel="noopener">Lapel Pins Plus</a></li>
+    <li><a href="https://www.staples.com/Custom-Business-Cards/product_335405" target="_blank" rel="noopener">Staples business cards</a>, <a href="https://smartpress.com/offering/custom-business-card-printing" target="_blank" rel="noopener">Smartpress</a>, <a href="https://www.jukeboxprint.com/business-cards/uncoated" target="_blank" rel="noopener">Jukebox uncoated</a></li>
+  </ol>
+</section>
+
+<footer class="wrap">Designs and print files: <code>business-cards/</code> in the Start-Anything repo. Rebuild with <code>node build.js</code> after editing <code>details.json</code>.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/*@CARDS_JS@*/
+</script>
+<script>
+(function () {
+  'use strict';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KEY = 'fmv-card-details';
+  const FIELDS = ['name', 'title', 'phone', 'email', 'web'];
+  const env = { mode: 'mock', qrcode: window.qrcode };
+
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+  let details = Object.assign({}, FMVCards.DEFAULTS, saved);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(details)); } catch (e) { /* storage unavailable */ } };
+
+  /* ---------- render ---------- */
+  const pagesEl = document.getElementById('pages');
+  const N = FMVCards.FLIP_PAGES;
+  let page = 0;
+  let screens = [];
+  function renderBook() {
+    let h = '';
+    for (let i = 0; i < N; i++) h += '<div class="pg"' + (i === page ? '' : ' hidden') + '>' + FMVCards.render('flipbook-page', details, env, i) + '</div>';
+    pagesEl.innerHTML = h;
+  }
+  function renderAll() {
+    document.querySelectorAll('[data-face]').forEach(el => { el.innerHTML = FMVCards.render(el.dataset.face, details, env); });
+    renderBook();
+    screens = Array.from(document.querySelectorAll('[data-face="screen-cover"]')).map(el => ({ num: el.querySelector('.vc-num'), bar: el.querySelector('.vc-bar') }));
+    if (reduce) screens.forEach(s => { if (s.num) s.num.textContent = '1,000,000'; if (s.bar) s.bar.setAttribute('width', '42.8'); });
+  }
+  let pending = 0;
+  const schedule = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(renderAll); };
+
+  /* ---------- details form ---------- */
+  FIELDS.forEach(f => {
+    const el = document.getElementById('d-' + f);
+    el.value = details[f] || '';
+    el.addEventListener('input', () => { details[f] = el.value; save(); schedule(); });
+  });
+  document.getElementById('details-form').addEventListener('submit', e => e.preventDefault());
+  document.getElementById('d-reset').addEventListener('click', () => {
+    details = Object.assign({}, FMVCards.DEFAULTS);
+    FIELDS.forEach(f => { document.getElementById('d-' + f).value = details[f]; });
+    save();
+    renderAll();
+  });
+
+  /* ---------- flip ---------- */
+  function wireFlip(card, btn) {
+    const toggle = () => {
+      const on = card.classList.toggle('is-back');
+      if (btn) { btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'Show front' : 'Show back'; }
+    };
+    card.addEventListener('click', toggle);
+    if (btn) btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+  }
+  document.querySelectorAll('[data-flip]').forEach(btn => wireFlip(document.getElementById(btn.dataset.flip), btn));
+  wireFlip(document.getElementById('hero-flip'), null);
+
+  /* ---------- lenticular tilt ---------- */
+  const lenti = document.getElementById('lenti');
+  const tilt = document.getElementById('tilt');
+  let autoTilt = !reduce, idleTimer = 0;
+  function setTilt(v) {
+    v = Math.min(1, Math.max(0, v));
+    const s = Math.min(1, Math.max(0, (v - 0.42) / 0.16));
+    lenti.style.setProperty('--f2', (s * s * (3 - 2 * s)).toFixed(3));
+    lenti.style.setProperty('--rot', ((v - 0.5) * 22).toFixed(2) + 'deg');
+    tilt.value = Math.round(v * 100);
+  }
+  const hold = () => { autoTilt = false; clearTimeout(idleTimer); if (!reduce) idleTimer = setTimeout(() => { autoTilt = true; }, 4000); };
+  tilt.addEventListener('input', () => { hold(); setTilt(tilt.value / 100); });
+  lenti.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const r = lenti.getBoundingClientRect();
+    hold();
+    setTilt((e.clientX - r.left) / r.width);
+  });
+  setTilt(0);
+
+  /* ---------- flipbook ---------- */
+  const playBtn = document.getElementById('book-play');
+  const scrub = document.getElementById('book-scrub');
+  const no = document.getElementById('book-no');
+  let playing = !reduce, lastFlip = 0;
+  function show(i) {
+    const pg = pagesEl.children;
+    if (pg[page]) pg[page].hidden = true;
+    page = (i + N) % N;
+    if (pg[page]) pg[page].hidden = false;
+    scrub.value = page + 1;
+    no.textContent = (page + 1) + ' / ' + N;
+  }
+  function setPlaying(on) { playing = on; playBtn.textContent = on ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', String(on)); }
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  scrub.addEventListener('input', () => { setPlaying(false); show(scrub.value - 1); });
+
+  /* ---------- animation loop, only for what's on screen ---------- */
+  const visible = new Set();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) visible.add(en.target.id); else visible.delete(en.target.id); });
+  }) : null;
+  ['lenti', 'book', 'screen'].forEach(id => { const el = document.getElementById(id); if (io) io.observe(el); else visible.add(id); });
+
+  const t0 = performance.now();
+  function loop(now) {
+    if (autoTilt && visible.has('lenti')) setTilt(0.5 - 0.5 * Math.cos((now - t0) / 1000));
+    if (playing && visible.has('book')) {
+      const wait = page === N - 1 ? 1600 : page >= N - 3 ? 500 : 120;
+      if (now - lastFlip > wait) { show(page + 1); lastFlip = now; }
+    }
+    if (!reduce && visible.has('screen') && screens.length) {
+      const p = Math.min(1, ((now - t0) % 6500) / 4200);
+      const v = FMVCards.fmt(1e6 * FMVCards.growth(p, 5.4));
+      screens.forEach(s => { if (s.num) s.num.textContent = v; if (s.bar) s.bar.setAttribute('width', (42.8 * p).toFixed(2)); });
+    }
+    requestAnimationFrame(loop);
+  }
+
+  renderAll();
+  if (reduce) show(N - 1); else show(0);
+  requestAnimationFrame(loop);
+})();
+</script>
