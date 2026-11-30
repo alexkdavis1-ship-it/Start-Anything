@@ -1,0 +1,222 @@
+<title>Alex Davis Media Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: single white editorial sheet. Ink type, one magenta accent lifted from the Instagram analytics graph. */
+:root{
+  --bg:#ffffff; --ink:#0d0f14; --mute:#5b6070; --line:#e6e8ee; --soft:#f5f6f9; --accent:#d81b9a;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body);padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit}
+.eyebrow{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+section{padding-block:44px;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(26px,4vw,34px);margin:10px 0 24px}
+.src{font-size:12px;color:var(--mute);margin:14px 0 0}
+
+header{padding-block:44px 40px}
+header h1{font-size:clamp(44px,9vw,92px);line-height:.95;font-weight:800;margin:18px 0 18px}
+header h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:56ch;font-size:18px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:13px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-block:1px solid var(--ink)}
+.stat{padding:22px 18px 20px 0}
+.stat+.stat{padding-left:18px;border-left:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(30px,4.4vw,44px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.stat i{font-style:normal;color:#0a8a4a;font-weight:600}
+@media(max-width:640px){.stat:nth-child(odd){border-left:0;padding-left:0}.stat{border-bottom:1px solid var(--line)}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:32px}}
+.two>*{min-width:0}
+h3{font-size:18px;margin-bottom:16px}
+
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(96px,150px) 1fr auto;gap:12px;align-items:center;font-size:13.5px}
+.bar .t{height:12px;background:var(--soft);border-radius:2px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--accent)}
+.bar.alt .t i{background:var(--ink)}
+.bar strong{font-variant-numeric:tabular-nums;font-weight:600}
+.bar span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px}
+.reel{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:22px;align-items:start}
+@media(max-width:420px){.reel{grid-template-columns:1fr}}
+.phone{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(13,15,20,.10);background:#0b0d12}
+.phone img{display:block;width:100%;height:auto}
+.reel h3{margin-bottom:4px}
+.reel p{margin:0 0 14px;color:var(--mute);font-size:13.5px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:14px}
+dt{color:var(--mute)} dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+dd.hl{color:var(--accent)}
+
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.shot figure{margin:0}
+.shot figcaption{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.shot figcaption b{display:block;color:var(--ink);font-size:13.5px}
+
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:6px;text-decoration:none;min-width:0}
+.card:hover{border-color:var(--ink)}
+.card .k{font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card .h{font:700 20px/1.15 var(--display);overflow-wrap:anywhere}
+.card .u{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.card.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.main .u{color:#b9bdca}
+.card.main .k{color:#ff7ad5}
+
+.brands{display:flex;flex-wrap:wrap;gap:10px}
+.brands span{border:1px solid var(--ink);padding:12px 22px;font:700 20px/1 var(--display);letter-spacing:-.01em}
+.agency{margin-top:28px;display:grid;gap:6px;max-width:62ch}
+.agency h3{margin:0}
+.agency p{margin:0;color:var(--mute)}
+
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.offer h3{font-size:17px;margin-bottom:6px}
+.offer p{margin:0;color:var(--mute);font-size:14px}
+
+footer{padding-block:36px 56px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+footer b{color:var(--ink)}
+@media print{section{break-inside:avoid}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Media kit · Updated Nov 30, 2026</div>
+  <h1>Alex <em>Davis</em></h1>
+  <p class="lede">Short-form creator in business, money and entrepreneurship, and founder of the agency First Million Views. Reels that reach millions of people and turn viewers into followers.</p>
+  <div class="meta"><span><b>Instagram</b> @alexanderkdavis</span><span><b>TikTok</b> @its.alex.davis · @itsalexdavis · @itsranking</span><span><b>Agency</b> firstmillionviews.com</span></div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>42,856</b><span>Instagram followers <i>+22.5%</i> in 90 days</span></div>
+  <div class="stat"><b>3.43M</b><span>Instagram views, last 90 days</span></div>
+  <div class="stat"><b>1.85M</b><span>Unique viewers, last 90 days</span></div>
+  <div class="stat"><b>+7,873</b><span>Net new followers, last 90 days</span></div>
+  <div class="stat"><b>2.6M</b><span>Viewers on best reel</span></div>
+</div>
+<p class="src" style="margin-top:12px">Source: Instagram Insights screenshots, 90-day window ending Nov 29, 2026.</p>
+
+<section>
+  <div class="eyebrow">Reach</div>
+  <h2>Where the views come from</h2>
+  <div class="two">
+    <div>
+      <h3>Views by content type (90 days)</h3>
+      <div class="bars">
+        <div class="bar"><span class="n">Reels</span><div class="t"><i style="width:100%"></i></div><strong>3.3M</strong></div>
+        <div class="bar"><span class="n">Stories</span><div class="t"><i style="width:3.4%"></i></div><strong>112K</strong></div>
+        <div class="bar"><span class="n">Posts</span><div class="t"><i style="width:1.5%"></i></div><strong>49K</strong></div>
+      </div>
+      <p class="src">Reels are about 95% of views. Brand integrations run in Reels.</p>
+    </div>
+    <div>
+      <h3>Top reels by unique viewers (2 years)</h3>
+      <div class="bars">
+        <div class="bar alt"><span class="n">Central Park</span><div class="t"><i style="width:100%"></i></div><strong>2.6M</strong></div>
+        <div class="bar alt"><span class="n">Everything you've learned (collab)</span><div class="t"><i style="width:21.8%"></i></div><strong>566K</strong></div>
+        <div class="bar alt"><span class="n">The BEST people to follow</span><div class="t"><i style="width:21.5%"></i></div><strong>560K</strong></div>
+        <div class="bar alt"><span class="n">AI GURUS</span><div class="t"><i style="width:9.8%"></i></div><strong>255K</strong></div>
+        <div class="bar alt"><span class="n">The BEST books</span><div class="t"><i style="width:8.3%"></i></div><strong>215K</strong></div>
+        <div class="bar alt"><span class="n">Do you agree or nah</span><div class="t"><i style="width:8%"></i></div><strong>209K</strong></div>
+      </div>
+      <p class="src">Source: Instagram Insights, Content tab, sorted by viewers.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Proof</div>
+  <h2>Two reels, full analytics</h2>
+  <div class="reels">
+    <div class="reel">
+      <div class="phone"><img src="img/reel-follow.jpg" alt="Instagram Reel insights: The BEST people to follow, 836,270 views"></div>
+      <div>
+        <h3>The BEST people to follow</h3>
+        <p>Aug 7 · Educational list reel</p>
+        <dl>
+          <dt>Views</dt><dd>836,270</dd>
+          <dt>Viewers</dt><dd>560,432</dd>
+          <dt>Follows</dt><dd class="hl">13,194</dd>
+          <dt>Saves</dt><dd>47,000</dd>
+          <dt>Shares</dt><dd>23,500</dd>
+          <dt>Likes</dt><dd>29,500</dd>
+          <dt>Skip rate</dt><dd>47.6%</dd>
+          <dt>Interactions per view</dt><dd class="hl">12.3%</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="reel">
+      <div class="phone"><img src="img/reel-collab.jpg" alt="Instagram Reel insights: collaboration with tailopez, 761,939 views"></div>
+      <div>
+        <h3>Everything you've learned</h3>
+        <p>Aug 14 · Collaboration with @tailopez</p>
+        <dl>
+          <dt>Views</dt><dd>761,939</dd>
+          <dt>Viewers</dt><dd>565,639</dd>
+          <dt>Follows</dt><dd class="hl">8,698</dd>
+          <dt>Avg. watch time</dt><dd>47s</dd>
+          <dt>Likes</dt><dd>34,500</dd>
+          <dt>Saves</dt><dd>21,800</dd>
+          <dt>Skip rate</dt><dd>32.3%</dd>
+          <dt>Interactions per view</dt><dd class="hl">9.4%</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <p class="src">Interactions per view = likes + comments + reposts + shares + saves, divided by views. Calculated from the Insights screenshots. Instagram marks both skip rates "Lower" than typical.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Audience growth</div>
+  <h2>Reels that convert viewers into followers</h2>
+  <div class="shots">
+    <div class="shot"><figure><div class="phone"><img src="img/overview.jpg" alt="Instagram Insights overview: 3,425,818 views in 90 days"></div><figcaption><b>3,425,818 views</b>90-day views graph, Sep 1 to Nov 29</figcaption></figure></div>
+    <div class="shot"><figure><div class="phone"><img src="img/audience.jpg" alt="Instagram Insights audience: 42,856 followers, up 22.5%"></div><figcaption><b>42,856 followers, +22.5%</b>Follower growth and top content by follows</figcaption></figure></div>
+    <div class="shot"><figure><div class="phone"><img src="img/top-reels.jpg" alt="Top reels by viewers, led by Central Park at 2.6M viewers"></div><figcaption><b>Top reels by viewers</b>Central Park: 2.6M viewers, 238K likes, 22K shares</figcaption></figure></div>
+    <div class="shot"><figure><div class="phone"><img src="img/top-follows.jpg" alt="Top content by follows, led by The 2 types of clients at 4.7K"></div><figcaption><b>Top content by follows</b>Client-education reels drive the most follows: 4.7K from one reel</figcaption></figure></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Platforms</div>
+  <h2>Where to find Alex</h2>
+  <div class="plat">
+    <a class="card main" href="https://www.instagram.com/alexanderkdavis" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="h">@alexanderkdavis</span><span class="u">42,856 followers · instagram.com/alexanderkdavis</span></a>
+    <a class="card" href="https://www.tiktok.com/@its.alex.davis" target="_blank" rel="noopener"><span class="k">TikTok</span><span class="h">@its.alex.davis</span><span class="u">tiktok.com/@its.alex.davis</span></a>
+    <a class="card" href="https://www.tiktok.com/@itsalexdavis" target="_blank" rel="noopener"><span class="k">TikTok</span><span class="h">@itsalexdavis</span><span class="u">tiktok.com/@itsalexdavis</span></a>
+    <a class="card" href="https://www.tiktok.com/@itsranking" target="_blank" rel="noopener"><span class="k">TikTok</span><span class="h">@itsranking</span><span class="u">tiktok.com/@itsranking</span></a>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Partners</div>
+  <h2>Brands worked with</h2>
+  <div class="brands"><span>Whop</span><span>Printify</span><span>BuckedUp</span></div>
+  <div class="agency">
+    <h3>Founder, First Million Views</h3>
+    <p>Alex owns First Million Views, an agency that helps brands grow on TikTok, Instagram Reels and YouTube Shorts. Brands get a creator who also runs the playbook.</p>
+    <p><a href="https://firstmillionviews.com" target="_blank" rel="noopener">firstmillionviews.com</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Work together</div>
+  <h2>What a brand gets</h2>
+  <div class="offer">
+    <div><h3>Dedicated reel</h3><p>A full integration built around your product, shot and edited in Alex's format.</p></div>
+    <div><h3>Collaboration post</h3><p>Co-published to both audiences, like the tailopez collab that reached 565K viewers.</p></div>
+    <div><h3>Campaign through the agency</h3><p>Multi-creator rollouts and ongoing short-form production via First Million Views.</p></div>
+  </div>
+</section>
+
+<footer><span><b>Alexander K. Davis</b> · Alex Davis</span><span>Reach out on Instagram @alexanderkdavis · firstmillionviews.com</span></footer>
+</div>
